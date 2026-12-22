@@ -63,8 +63,18 @@ const sphereConfig = JSON.parse(readFileSync(sphereConfigPath, "utf-8"));
 // Merge sphere.config.json packer overrides into PeripheryConfig
 // [Design] sphere.config.json is volume-mounted → packer settings change without rebuild
 const packerOverride = sphereConfig.periphery?.packer ?? {};
+// [Design] session は ttlSeconds / warningBeforeEndSeconds だけを取り込む (_layer / _comment は読まない)。
+//          これを落とすと設定の値が効かず types/config.ts の既定 (180 秒) で動く (C8)。
+const sessionOverride = sphereConfig.periphery?.session ?? {};
 const config = {
   ...DEFAULT_PERIPHERY_CONFIG,
+  session: {
+    ...DEFAULT_PERIPHERY_CONFIG.session!,
+    ...(sessionOverride.ttlSeconds !== undefined && { ttlSeconds: sessionOverride.ttlSeconds }),
+    ...(sessionOverride.warningBeforeEndSeconds !== undefined && {
+      warningBeforeEndSeconds: sessionOverride.warningBeforeEndSeconds,
+    }),
+  },
   packer: {
     ...DEFAULT_PERIPHERY_CONFIG.packer,
     ...packerOverride,

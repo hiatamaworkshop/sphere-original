@@ -183,7 +183,7 @@ send entry                    → processing → positioned
 ```
 
 `welcome` を受け取る**前に** `entry` を送ってはいけない。
-チケットは使い捨てで、セッションは **180秒**、Vestibule は **120秒**で強制切断。
+チケットは使い捨てで、セッションは **300秒**(`sphere.config.json` の `periphery.session.ttlSeconds`。未設定なら既定の180秒)、Vestibule は **120秒**で強制切断。実際の値は `GET /rulebook` の `constraints.session` で見る。
 
 ### エラーを起こしやすい点(すべて実測で踏んだもの)
 

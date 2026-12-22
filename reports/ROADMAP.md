@@ -4,7 +4,7 @@
 
 ## 予定
 
-- [ ] C8
+(なし)
 
 ## 項目
 
@@ -14,15 +14,12 @@
 フォーク時の最初の作業であるデータ投入 (バッチ投入・マージ・再ベクトル化) を担う外部ツール。Sphere 本体とは別のリポジトリにする想定。
 設計は `WIZARD_DESIGN_MEMO.md` にある (v3 の `payload` は v4 で `content` に改名済み)。今の投入経路は `POST /sphere/contribute` の batch だけ。
 
-### C8. sphere.config.json の session 設定が読まれていない
-状態: 提案
-
-`sphere.config.json:340-345` の `periphery.session.ttlSeconds` は 300 (phi-agent の CPU 推論のため、とコメントにある)。しかし `periphery/src/index.ts:65-81` が設定ファイルから `config` へ取り込むのは `packer` だけで、`PeripheryServer` にはその `config` が渡る。そのため `types/config.ts:311` の既定 180 秒で動いているはず。コードを読んだだけで、実機では確かめていない。
-決めること: 300 秒を効かせるか、設定の側を消すか。効かせるなら `SKILL.md:185` の「180秒」も直す。`GET /rulebook` の `constraints.session.maxDurationSeconds` で実際の値を確認できる。
-2026-12-22 に実機で確認した: `maxDurationSeconds` は 180 で、設定の 300 は効いていない (上の読みどおり)。
-
 ## 閉じた項目
 
+- [x] C8 sphere.config.json の session 設定を読む (2026-12-22, ユーザーの依頼。300 秒を効かせる案で決めた。レビュアー無しで閉じた)
+  - 実機で確かめた: 修正前の `GET /rulebook` は `maxDurationSeconds` 180 で、設定の 300 は効いていなかった。`index.ts` が設定から取り込むのは `packer` だけだった
+  - `index.ts` で `periphery.session` の `ttlSeconds` / `warningBeforeEndSeconds` を `config.session` に取り込む (`_layer` / `_comment` は読まない)。修正後は `maxDurationSeconds` 300、`warningBeforeExpiry` 30。`SKILL.md` の「180秒」も直した
+  - 試験: `tsc --noEmit` と、再ビルドした periphery への test:refund
 - [x] C5 submitCapsule の evaluations を検証する (2026-12-22, ユーザーの依頼。A 案で決めた。レビュアー無しで閉じた)
   - `phi-agent` は `submitCapsule` を呼ばず (`buildCapsuleFromEncounters()` は未使用)、評価は入場時の自動 flush だけで届く。repo 内の送り手は検証用の plan だけ
   - capsule の `evaluations` は `compareCapsules()` で比べたあと捨てる (`ingest` には空配列を渡す)。結果に `evaluationsDiscarded` を載せ、rulebook の `contribution.audit` に書いた
