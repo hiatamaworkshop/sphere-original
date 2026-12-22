@@ -4,6 +4,8 @@
 
 ## 予定
 
+- [ ] C6
+
 ## 項目
 
 ### C4. Loader (データ投入ウィザード)
@@ -18,6 +20,49 @@
 `periphery/src/gateway/sphere-context.ts` の `submitCapsule()` に届く `evaluations` は Gatekeeper が検証しておらず、`evaluate()` の制約 (1 node 1 回、1 セッション 10 件、所持している node だけ) を迂回して ProjDB に届く。
 サーバーが自動で適用した評価 (vestibule 入場時の flush) と二重に効くこともある。C1 で `compareCapsules()` が食い違い (matched / altered / unwitnessed) を数えるようになったので、その結果を受け入れの判断に使える。
 決めること: 記録のない評価を捨てるか、capsule の `evaluations` 自体を受けないか (自動 flush があるので冗長)。`phi-agent` が `submitCapsule` の `evaluations` に頼っていないかも確かめる。
+
+### C6. Claude Code 向け指示ファイルの古い記述を直す
+
+2026-12-22 の prompt-audit で見つけた 7 件。文書だけの変更で、コードは触らない。`SKILL.md` は `.claude/skills/sphere-launch/SKILL.md`、行番号は `0033bd0` 時点。
+`CLAUDE.md` (docker_compose_sphere_v1) のルールと回帰確認の一覧は C7 で決めるので、ここでは変えない。
+
+| 場所 | 今の記述 | 直し方 | 根拠 |
+|---|---|---|---|
+| `SKILL.md:110` | `/sphere/explore` は POST | パスを `/sphere/explore?q=…`、内容を「探索 (GET、`q` 必須。`limit` / `radius` は任意)」にする | `periphery/src/server.ts:653` |
+| `SKILL.md:133` の後 | `sphere-dive-run.mjs` を総合確認として案内し、書き込みに触れない | 「Core で active ノードに当たると `evaluate` を1件送る。RefDB が Turso のときは本番に書き込まれるので、実行前に意図を確認すること(「RefDB はクラウド」を参照)。」を足す | `sphere-dive-run.mjs:185-189`、`SKILL.md:404-414` |
+| `SKILL.md:203` | 「実際にこれで1セッション溶かした。」 | この文だけ消す (「永久に返らない」は残す) | 過去の経緯で指示ではない |
+| `SKILL.md:246` | `submitCapsule` は「新規ノード投稿の唯一の経路」 | 「dive 中に新規ノードを投稿する唯一の経路。dive の外からは `POST /sphere/contribute`」にする | `SKILL.md:109`、`server.ts:253` |
+| `SKILL.md:253` | 「修正済みの不具合 (…) の経緯と設計判断は」 | 「課金後失敗の返金、emitBus 課金、コスト表の統一、WalkMode の勾配の設計判断は」にする (設計書への参照は残す) | 過去の経緯で指示ではない |
+| `SKILL.md:270` | dormancy は「6回連続」 | 「エージェント不在を `sphere.config.json` の `sanctification.dormancyObservations` 回(現在3)連続で観測すると立つフラグ」にする | `sphere.config.json:188`。6 は `sanctification-neuron.ts:571` の既定値で、設定が上書きする |
+| `SKILL.md:333` | モデルは `sphere-ollama-models` ボリュームにある | 「モデルはリポジトリ直下の `ollama-models/` に既存(compose がマウントする)」にする (モデル名・容量・pull 不要は残す) | `docker-compose.yml` の ollama `volumes: ../ollama-models:/root/.ollama` |
+| `claude.md:7-20` | 引用符の節。空白の無いパスを「引用符なしは失敗する」例にしている | 節ごと次の 1 行に替え、`## Map` の前に空行を置く: `Quote Windows paths in shell commands: Git Bash drops unquoted backslashes, and both shells split on spaces.` | Git Bash で失敗する原因は `\`。PowerShell では動く |
+
+#### 完了条件
+- [ ] 表の 8 行 (監査の 7 件。`SKILL.md:203` と `:253` で 1 件) がすべて反映されている
+- [ ] 各行の「根拠」の箇所を読み直し、直した記述が今のコード・設定と一致している
+- [ ] 変更したファイルが `SKILL.md` と `claude.md` (と進みを書くこの台帳) だけで、`docker_compose_sphere_v1/CLAUDE.md` は変わっていない
+
+### C7. CLAUDE.md のルールとコードの食い違いを決める
+状態: 提案
+
+2026-12-22 の prompt-audit で見つけた。禁止・停止のルールに関わるので、直し方は人が決める。`CLAUDE.md` は `docker_compose_sphere_v1/CLAUDE.md`。
+
+- 定数の置き場所 (`CLAUDE.md:21`, `:27`): 「すべての定数は sphere.config.json から」だが、エネルギーのコストは `periphery/src/types/config.ts:244`、評価の上限 10 は `gateway/sphere-context.ts:112` に直書き。`SKILL.md:255` も `types/config.ts` を正典としている。決めること: ルールを RenalCore に限るか、コードの定数を設定へ移すか。
+- 「即座に停止」の範囲 (`CLAUDE.md:24-25`): 「payload への直接アクセス」で停止とあるが、periphery の `bookkeeper.ts` や `packer.ts` は通常の処理で payload を扱う。決めること: RenalCore に限ると明記するか。
+- 永続化の禁止 (`CLAUDE.md:15`): 「琥珀化したものだけが永続化」だが、RefDB が Turso のとき投入は write-through で残る (`SKILL.md:404-413`)。決めること: 何についてのルールか (ProjDB だけか)。
+- 回帰確認の一覧 (`SKILL.md:257-263`): `npm run test:capsule-diff` が無い。RefDB に書くテストなので、載せるなら `REFDB_BACKEND=map` の条件も要る。テストのコメントにある `.env.test` は `docker_compose_sphere_v1/` に無い。決めること: 載せるか、`.env.test` をどう用意するか。
+
+### C8. sphere.config.json の session 設定が読まれていない
+状態: 提案
+
+`sphere.config.json:340-345` の `periphery.session.ttlSeconds` は 300 (phi-agent の CPU 推論のため、とコメントにある)。しかし `periphery/src/index.ts:65-81` が設定ファイルから `config` へ取り込むのは `packer` だけで、`PeripheryServer` にはその `config` が渡る。そのため `types/config.ts:311` の既定 180 秒で動いているはず。コードを読んだだけで、実機では確かめていない。
+決めること: 300 秒を効かせるか、設定の側を消すか。効かせるなら `SKILL.md:185` の「180秒」も直す。`GET /rulebook` の `constraints.session.maxDurationSeconds` で実際の値を確認できる。
+
+### C9. 公開文書 agent-rulebook.md を現行の rulebook に合わせる
+状態: 提案
+
+`sphere-ui/public/docs/agent-rulebook.md` が古い。コスト (119-120 行と 446 行) は sense=2 / scanL1=2 だが、実際は sense=3 / scanL1=1 (`periphery/src/types/config.ts:244`)。`normalNodes` の上限も文書は 5 (387 行)、`periphery/src/rulebook/index.ts` は 10。flags の表 (265 行から) も値と名前が `rulebook/index.ts` と違う。
+決めること: 手で合わせるか、数値を `GET /rulebook` への参照に置き換えるか。全体の突き合わせはまだしていない。
 
 ## 閉じた項目
 
