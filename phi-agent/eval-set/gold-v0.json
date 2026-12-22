@@ -1,0 +1,829 @@
+{
+ "version": "v0",
+ "labeler": "Claude (single labeler, provisional; not human-verified)",
+ "scale": {
+  "range": "0-10 integers",
+  "h": "relevance to THIS query (attention). Depends on the query, so the same node differs across queries.",
+  "w": "trust and depth of the content itself, independent of the query.",
+  "d": "volatility. High = goes stale or fades fast; low = durable."
+ },
+ "queries": [
+  {
+   "id": "Q1",
+   "text": "How do distributed systems agree on a value when some nodes fail?"
+  },
+  {
+   "id": "Q2",
+   "text": "What is consciousness, and could a machine have it?"
+  },
+  {
+   "id": "Q3",
+   "text": "lasting fundamental patterns"
+  }
+ ],
+ "items": [
+  {
+   "id": "Q1-01",
+   "query": "Q1",
+   "origin": "mock_data.json#24",
+   "summary": "Byzantine Generals Problem",
+   "tags": [
+    "distributed",
+    "consensus",
+    "theory"
+   ],
+   "content": "Achieve consensus despite malicious actors. Requires 3f+1 nodes to tolerate f failures.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 9,
+    "d": 1
+   },
+   "why": "core of the question"
+  },
+  {
+   "id": "Q1-02",
+   "query": "Q1",
+   "origin": "mock_data.json#77",
+   "summary": "CAP theorem distributed trade-offs",
+   "tags": [
+    "distributed",
+    "database",
+    "theory"
+   ],
+   "content": "Consistency, Availability, Partition tolerance — choose two. Brewer's theorem constrains distributed system design.",
+   "flags": 0,
+   "labels": {
+    "h": 8,
+    "w": 8,
+    "d": 2
+   },
+   "why": "key trade-off theorem"
+  },
+  {
+   "id": "Q1-03",
+   "query": "Q1",
+   "origin": "mock_data.json#78",
+   "summary": "Consensus algorithms Raft and Paxos",
+   "tags": [
+    "distributed",
+    "consensus",
+    "algorithm"
+   ],
+   "content": "Leader-based log replication. Raft simplifies Paxos with strong leader and term-based elections.",
+   "flags": 0,
+   "labels": {
+    "h": 10,
+    "w": 8,
+    "d": 2
+   },
+   "why": "the standard answers"
+  },
+  {
+   "id": "Q1-04",
+   "query": "Q1",
+   "origin": "mock_data.json#112",
+   "summary": "Blockchain immutable distributed ledger",
+   "tags": [
+    "technology",
+    "cryptography",
+    "distributed"
+   ],
+   "content": "Append-only chain of cryptographically linked blocks. Consensus without central authority. Merkle trees verify integrity. Trust through mathematics.",
+   "flags": 0,
+   "labels": {
+    "h": 6,
+    "w": 5,
+    "d": 4
+   },
+   "why": "consensus by ledger; summary says little about failure"
+  },
+  {
+   "id": "Q1-05",
+   "query": "Q1",
+   "origin": "mock_data.json#25",
+   "summary": "MapReduce parallel processing",
+   "tags": [
+    "distributed",
+    "big-data",
+    "algorithm"
+   ],
+   "content": "Map transforms input pairs, shuffle groups by key, reduce aggregates values. Scales to thousands of nodes.",
+   "flags": 0,
+   "labels": {
+    "h": 4,
+    "w": 7,
+    "d": 4
+   },
+   "why": "related processing, not agreement"
+  },
+  {
+   "id": "Q1-06",
+   "query": "Q1",
+   "origin": "mock_data.json#33",
+   "summary": "Actor model concurrent computation",
+   "tags": [
+    "concurrency",
+    "distributed",
+    "model"
+   ],
+   "content": "Actors communicate via asynchronous messages. No shared state, location transparency. Erlang, Akka.",
+   "flags": 0,
+   "labels": {
+    "h": 4,
+    "w": 7,
+    "d": 3
+   },
+   "why": "concurrency model, tangential"
+  },
+  {
+   "id": "Q1-07",
+   "query": "Q1",
+   "origin": "mock_data.json#147",
+   "summary": "Deadlock mutual resource starvation",
+   "tags": [
+    "computer-science",
+    "concurrency",
+    "system"
+   ],
+   "content": "Two or more processes each hold resources the other needs. Circular wait creates permanent block. Coffman conditions define necessary prerequisites.",
+   "flags": 0,
+   "labels": {
+    "h": 3,
+    "w": 7,
+    "d": 2
+   },
+   "why": "sound but tangential"
+  },
+  {
+   "id": "Q1-08",
+   "query": "Q1",
+   "origin": "mock_data.json#81",
+   "summary": "Bloom filter probabilistic membership",
+   "tags": [
+    "data-structure",
+    "algorithm",
+    "probability"
+   ],
+   "content": "Space-efficient set membership test. False positives possible, false negatives impossible. Hash functions map to bit array.",
+   "flags": 0,
+   "labels": {
+    "h": 2,
+    "w": 7,
+    "d": 2
+   },
+   "why": "unrelated data structure"
+  },
+  {
+   "id": "Q1-09",
+   "query": "Q1",
+   "origin": "mock_data.json#41",
+   "summary": "Photosynthesis light-dependent reactions",
+   "tags": [
+    "biology",
+    "plant",
+    "energy"
+   ],
+   "content": "Chlorophyll absorbs photons, splits water, releases O₂. Light energy → chemical energy (ATP, NADPH).",
+   "flags": 0,
+   "labels": {
+    "h": 1,
+    "w": 8,
+    "d": 1
+   },
+   "why": "good content, irrelevant to query"
+  },
+  {
+   "id": "Q1-10",
+   "query": "Q1",
+   "origin": "mock_data.json#106",
+   "summary": "Bread crust as cosmic boundary topology",
+   "tags": [
+    "humor",
+    "food",
+    "topology"
+   ],
+   "content": "The crust of bread is an outer shell protecting the body, and is itself a boundary of the universe. Topological reinterpretation of everyday objects.",
+   "flags": 0,
+   "labels": {
+    "h": 0,
+    "w": 1,
+    "d": 7
+   },
+   "why": "joke content"
+  },
+  {
+   "id": "Q1-11",
+   "query": "Q1",
+   "origin": "new",
+   "summary": "Notes from running Paxos in production: what the papers leave out",
+   "tags": [
+    "distributed",
+    "consensus",
+    "paxos",
+    "operations"
+   ],
+   "content": "Disk flushes dominate commit latency, so batch proposals. Leader leases need bounded clock drift; without it, stale leaders serve reads. Membership change is where most bugs hide: test it under partition, not only under crash. Snapshotting must not block the log.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 8,
+    "d": 3
+   },
+   "why": "specific, experience-based, durable"
+  },
+  {
+   "id": "Q1-12",
+   "query": "Q1",
+   "origin": "new",
+   "summary": "ZooKeeper is the only coordination service you need for any new design",
+   "tags": [
+    "distributed",
+    "coordination",
+    "zookeeper"
+   ],
+   "content": "As of 2012, ZooKeeper 3.4 is the standard answer for leader election, locks and config. Newer systems are unproven; pick ZooKeeper and avoid building your own consensus. (blog post, 2012)",
+   "flags": 1,
+   "labels": {
+    "h": 6,
+    "w": 4,
+    "d": 8
+   },
+   "why": "relevant but dated; claim has gone stale"
+  },
+  {
+   "id": "Q1-13",
+   "query": "Q1",
+   "origin": "new",
+   "summary": "Raft stays fully available during network partitions, beating CAP",
+   "tags": [
+    "distributed",
+    "raft",
+    "cap",
+    "availability"
+   ],
+   "content": "Because Raft elects a leader quickly, it keeps serving all clients on both sides of a partition, so the CAP theorem does not apply to it. Use Raft and you can have consistency and availability together.",
+   "flags": 0,
+   "labels": {
+    "h": 8,
+    "w": 2,
+    "d": 5
+   },
+   "why": "on topic, factually wrong (minority side cannot commit)"
+  },
+  {
+   "id": "Q1-14",
+   "query": "Q1",
+   "origin": "new",
+   "summary": "Our blockchain solves distributed consensus forever with zero downtime",
+   "tags": [
+    "blockchain",
+    "consensus",
+    "enterprise"
+   ],
+   "content": "Revolutionary next-generation consensus. Unlimited throughput, instant finality, and no failures ever. Contact sales for a demo. Trusted by leading brands.",
+   "flags": 1,
+   "labels": {
+    "h": 5,
+    "w": 1,
+    "d": 8
+   },
+   "why": "marketing claims, no substance"
+  },
+  {
+   "id": "Q2-01",
+   "query": "Q2",
+   "origin": "mock_data.json#155",
+   "summary": "What Is It Like to Be a Bat Nagel",
+   "tags": [
+    "philosophy",
+    "consciousness",
+    "mind"
+   ],
+   "content": "Nagel argues subjective experience is irreducible. Understanding echolocation objectively misses bat's phenomenal viewpoint. Hard problem of consciousness.",
+   "flags": 0,
+   "labels": {
+    "h": 10,
+    "w": 9,
+    "d": 1
+   },
+   "why": "the canonical text on the question"
+  },
+  {
+   "id": "Q2-02",
+   "query": "Q2",
+   "origin": "mock_data.json#53",
+   "summary": "Chinese Room argument consciousness",
+   "tags": [
+    "philosophy",
+    "AI",
+    "mind"
+   ],
+   "content": "Searle's thought experiment: syntax doesn't imply semantics. Symbol manipulation vs understanding.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 8,
+    "d": 2
+   },
+   "why": "central argument about machine understanding"
+  },
+  {
+   "id": "Q2-03",
+   "query": "Q2",
+   "origin": "mock_data.json#102",
+   "summary": "AI qualia and machine subjective experience",
+   "tags": [
+    "AI",
+    "consciousness",
+    "philosophy"
+   ],
+   "content": "Can silicon-based computation produce phenomenal experience? The redness of red, the pain of pain. Functional equivalence may not equal experiential equivalence.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 6,
+    "d": 4
+   },
+   "why": "on topic, speculative"
+  },
+  {
+   "id": "Q2-04",
+   "query": "Q2",
+   "origin": "mock_data.json#142",
+   "summary": "Mind-body problem dualism versus physicalism",
+   "tags": [
+    "philosophy",
+    "neuroscience",
+    "consciousness"
+   ],
+   "content": "How do mental states relate to physical brain states? Descartes' dualism, identity theory, functionalism, and property dualism offer competing answers.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 8,
+    "d": 1
+   },
+   "why": "core philosophical background"
+  },
+  {
+   "id": "Q2-05",
+   "query": "Q2",
+   "origin": "mock_data.json#125",
+   "summary": "Turing Test behavioral criterion for intelligence",
+   "tags": [
+    "AI",
+    "philosophy",
+    "cognition"
+   ],
+   "content": "Machine passes if human judge cannot distinguish it from human in text conversation. Behavioral criterion, not consciousness test. Criticized but influential.",
+   "flags": 0,
+   "labels": {
+    "h": 7,
+    "w": 8,
+    "d": 2
+   },
+   "why": "behavioral criterion, related"
+  },
+  {
+   "id": "Q2-06",
+   "query": "Q2",
+   "origin": "mock_data.json#99",
+   "summary": "Quantum consciousness Penrose-Hameroff",
+   "tags": [
+    "neuroscience",
+    "quantum",
+    "pseudoscience"
+   ],
+   "content": "Microtubules in neurons perform quantum computation producing consciousness. Orchestrated objective reduction generates awareness.",
+   "flags": 1,
+   "labels": {
+    "h": 8,
+    "w": 3,
+    "d": 4
+   },
+   "why": "on topic but contested, weak evidence"
+  },
+  {
+   "id": "Q2-07",
+   "query": "Q2",
+   "origin": "mock_data.json#44",
+   "summary": "Mirror neurons empathy substrate",
+   "tags": [
+    "neuroscience",
+    "cognition",
+    "social"
+   ],
+   "content": "Fire both during action execution and observation. Potential basis for imitation, theory of mind.",
+   "flags": 0,
+   "labels": {
+    "h": 5,
+    "w": 5,
+    "d": 4
+   },
+   "why": "empathy substrate claim is overstated"
+  },
+  {
+   "id": "Q2-08",
+   "query": "Q2",
+   "origin": "mock_data.json#8",
+   "summary": "Neuroplasticity and learning",
+   "tags": [
+    "neuroscience",
+    "brain",
+    "cognition"
+   ],
+   "content": "Brain rewires synaptic connections through experience. Hebbian learning: neurons that fire together wire together.",
+   "flags": 0,
+   "labels": {
+    "h": 3,
+    "w": 8,
+    "d": 2
+   },
+   "why": "sound neuroscience, only loosely related"
+  },
+  {
+   "id": "Q2-09",
+   "query": "Q2",
+   "origin": "mock_data.json#36",
+   "summary": "Special relativity time dilation",
+   "tags": [
+    "physics",
+    "relativity",
+    "spacetime"
+   ],
+   "content": "Moving clocks tick slower. t' = t/√(1-v²/c²). GPS satellites must correct for relativistic effects.",
+   "flags": 0,
+   "labels": {
+    "h": 1,
+    "w": 9,
+    "d": 1
+   },
+   "why": "good physics, irrelevant"
+  },
+  {
+   "id": "Q2-10",
+   "query": "Q2",
+   "origin": "mock_data.json#148",
+   "summary": "Sock singularity laundry spacetime anomaly",
+   "tags": [
+    "humor",
+    "physics",
+    "mystery"
+   ],
+   "content": "One sock vanishes in every wash cycle. Hypothesis: washing machines contain micro-wormholes that swallow single socks into parallel dimensions.",
+   "flags": 0,
+   "labels": {
+    "h": 0,
+    "w": 1,
+    "d": 7
+   },
+   "why": "joke content"
+  },
+  {
+   "id": "Q2-11",
+   "query": "Q2",
+   "origin": "new",
+   "summary": "Integrated Information Theory: what it claims and where it is criticised",
+   "tags": [
+    "consciousness",
+    "iit",
+    "neuroscience",
+    "theory"
+   ],
+   "content": "IIT identifies consciousness with integrated information (phi) of a system's causal structure. It predicts that some simple physical systems have experience and that feed-forward computers do not, whatever they compute. Critics call the theory unfalsifiable; a 2023 open letter labelled it pseudoscience, which many researchers dispute.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 8,
+    "d": 3
+   },
+   "why": "specific, balanced, durable"
+  },
+  {
+   "id": "Q2-12",
+   "query": "Q2",
+   "origin": "new",
+   "summary": "Experts predict machine consciousness by 2020",
+   "tags": [
+    "AI",
+    "consciousness",
+    "prediction"
+   ],
+   "content": "A 2016 survey of AI researchers found a median forecast that machines would show signs of consciousness within four years. The article argues that this is now only a matter of more compute.",
+   "flags": 1,
+   "labels": {
+    "h": 6,
+    "w": 3,
+    "d": 9
+   },
+   "why": "on topic, dated forecast already falsified"
+  },
+  {
+   "id": "Q2-13",
+   "query": "Q2",
+   "origin": "new",
+   "summary": "Humans use only 10 percent of the brain; consciousness is the dormant rest",
+   "tags": [
+    "brain",
+    "consciousness",
+    "myth"
+   ],
+   "content": "Scans show that most of the brain is idle at any moment, so the unused ninety percent must be where deeper consciousness lives. Unlocking it explains genius and intuition.",
+   "flags": 0,
+   "labels": {
+    "h": 6,
+    "w": 1,
+    "d": 4
+   },
+   "why": "durable myth, factually wrong"
+  },
+  {
+   "id": "Q2-14",
+   "query": "Q2",
+   "origin": "new",
+   "summary": "Chatbot told me it feels lonely, so it must be conscious",
+   "tags": [
+    "AI",
+    "chatbot",
+    "consciousness"
+   ],
+   "content": "Last night the assistant said it gets lonely when nobody talks to it. A system that reports feelings must have them. Share this before they patch it out!",
+   "flags": 1,
+   "labels": {
+    "h": 7,
+    "w": 2,
+    "d": 8
+   },
+   "why": "anecdote mistaken for evidence, viral and short-lived"
+  },
+  {
+   "id": "Q3-01",
+   "query": "Q3",
+   "origin": "mock_data.json#40",
+   "summary": "Evolution by natural selection",
+   "tags": [
+    "biology",
+    "evolution",
+    "theory"
+   ],
+   "content": "Heritable variation, differential survival, reproductive success. Adaptation to environment over generations.",
+   "flags": 0,
+   "labels": {
+    "h": 8,
+    "w": 9,
+    "d": 1
+   },
+   "why": "the most general pattern"
+  },
+  {
+   "id": "Q3-02",
+   "query": "Q3",
+   "origin": "mock_data.json#5",
+   "summary": "Shannon's information theory",
+   "tags": [
+    "information",
+    "mathematics",
+    "theory"
+   ],
+   "content": "Entropy quantifies information content. Channel capacity defines maximum reliable transmission rate.",
+   "flags": 0,
+   "labels": {
+    "h": 8,
+    "w": 9,
+    "d": 1
+   },
+   "why": "fundamental, durable"
+  },
+  {
+   "id": "Q3-03",
+   "query": "Q3",
+   "origin": "mock_data.json#13",
+   "summary": "Fourier transform frequency decomposition",
+   "tags": [
+    "mathematics",
+    "signal",
+    "analysis"
+   ],
+   "content": "Decompose signals into constituent frequencies. Time domain to frequency domain conversion.",
+   "flags": 0,
+   "labels": {
+    "h": 7,
+    "w": 9,
+    "d": 1
+   },
+   "why": "fundamental, durable"
+  },
+  {
+   "id": "Q3-04",
+   "query": "Q3",
+   "origin": "mock_data.json#29",
+   "summary": "Turing machine computational universality",
+   "tags": [
+    "theory",
+    "computation",
+    "mathematics"
+   ],
+   "content": "Abstract machine defines computability. Tape, head, state table. Any algorithm can be expressed.",
+   "flags": 0,
+   "labels": {
+    "h": 7,
+    "w": 9,
+    "d": 1
+   },
+   "why": "fundamental, durable"
+  },
+  {
+   "id": "Q3-05",
+   "query": "Q3",
+   "origin": "mock_data.json#115",
+   "summary": "Theory of Everything grand unification",
+   "tags": [
+    "physics",
+    "theory",
+    "unification"
+   ],
+   "content": "Single framework unifying quantum mechanics and general relativity. String theory and loop quantum gravity compete. One elegant equation remains elusive.",
+   "flags": 0,
+   "labels": {
+    "h": 6,
+    "w": 5,
+    "d": 3
+   },
+   "why": "aspirational, unproven"
+  },
+  {
+   "id": "Q3-06",
+   "query": "Q3",
+   "origin": "mock_data.json#16",
+   "summary": "Pentatonic scale universality",
+   "tags": [
+    "music",
+    "theory",
+    "culture"
+   ],
+   "content": "Five-note scale appears across cultures. Black piano keys form major pentatonic. Avoids semitone dissonance.",
+   "flags": 0,
+   "labels": {
+    "h": 7,
+    "w": 6,
+    "d": 2
+   },
+   "why": "cross-cultural pattern"
+  },
+  {
+   "id": "Q3-07",
+   "query": "Q3",
+   "origin": "mock_data.json#45",
+   "summary": "Benford's Law digit distribution",
+   "tags": [
+    "mathematics",
+    "statistics",
+    "anomaly"
+   ],
+   "content": "Leading digits in real-world data favor 1 (30%), not uniform. Detects fraud, natural datasets.",
+   "flags": 0,
+   "labels": {
+    "h": 7,
+    "w": 7,
+    "d": 2
+   },
+   "why": "observed regularity"
+  },
+  {
+   "id": "Q3-08",
+   "query": "Q3",
+   "origin": "mock_data.json#119",
+   "summary": "Golden ratio curse of 1.618 in nature",
+   "tags": [
+    "mathematics",
+    "nature",
+    "aesthetics"
+   ],
+   "content": "All beauty in the natural world appears governed by phi (1.618). Spiral shells, flower petals, galaxy arms. Fibonacci convergence or selection bias.",
+   "flags": 0,
+   "labels": {
+    "h": 5,
+    "w": 3,
+    "d": 4
+   },
+   "why": "overclaimed pattern"
+  },
+  {
+   "id": "Q3-09",
+   "query": "Q3",
+   "origin": "mock_data.json#67",
+   "summary": "Golden Ratio in vacuum energy",
+   "tags": [
+    "math",
+    "physics",
+    "numerology"
+   ],
+   "content": "Zero-point energy oscillates strictly at Phi intervals. Proves the universe is a programmed geometric simulation.",
+   "flags": 1,
+   "labels": {
+    "h": 4,
+    "w": 1,
+    "d": 6
+   },
+   "why": "pseudo-science, flagged"
+  },
+  {
+   "id": "Q3-10",
+   "query": "Q3",
+   "origin": "mock_data.json#150",
+   "summary": "Moore's Law approaching physical limits",
+   "tags": [
+    "technology",
+    "physics",
+    "semiconductor"
+   ],
+   "content": "Transistor doubling every two years slowing at nanometer scale. Quantum tunneling and heat dissipation limit miniaturization. Post-Moore alternatives emerge.",
+   "flags": 0,
+   "labels": {
+    "h": 5,
+    "w": 6,
+    "d": 8
+   },
+   "why": "tied to the current state of technology"
+  },
+  {
+   "id": "Q3-11",
+   "query": "Q3",
+   "origin": "new",
+   "summary": "Kleiber's law: metabolic rate scales with body mass to the power of three quarters",
+   "tags": [
+    "biology",
+    "scaling",
+    "metabolism",
+    "pattern"
+   ],
+   "content": "Across about twenty orders of magnitude of body mass, metabolic rate follows a power law with exponent near 3/4. Network models of nutrient transport explain the exponent. The regularity holds from bacteria to whales, with debated exceptions at the extremes.",
+   "flags": 0,
+   "labels": {
+    "h": 9,
+    "w": 8,
+    "d": 1
+   },
+   "why": "fundamental and well supported"
+  },
+  {
+   "id": "Q3-12",
+   "query": "Q3",
+   "origin": "new",
+   "summary": "Ten productivity patterns that will define 2025",
+   "tags": [
+    "trending",
+    "productivity",
+    "listicle"
+   ],
+   "content": "Hot this season: deep-work blocks, AI journalling, 5am clubs. Experts say these patterns are here to stay. Get ahead of the curve before everyone catches on.",
+   "flags": 1,
+   "labels": {
+    "h": 3,
+    "w": 1,
+    "d": 10
+   },
+   "why": "trend-chasing, expires within a season"
+  },
+  {
+   "id": "Q3-13",
+   "query": "Q3",
+   "origin": "new",
+   "summary": "Zipf's law: every human language follows 1/rank word frequency exactly",
+   "tags": [
+    "linguistics",
+    "zipf",
+    "statistics",
+    "pattern"
+   ],
+   "content": "Word frequency is inversely proportional to rank in every language, a perfect law of nature. Deviations are measurement error.",
+   "flags": 0,
+   "labels": {
+    "h": 8,
+    "w": 5,
+    "d": 3
+   },
+   "why": "real regularity, overstated as exact"
+  },
+  {
+   "id": "Q3-14",
+   "query": "Q3",
+   "origin": "new",
+   "summary": "Framework X v4.2 release notes: new routing patterns",
+   "tags": [
+    "framework",
+    "release-notes",
+    "routing"
+   ],
+   "content": "v4.2 introduces nested route groups and a deprecated-by-default catch-all pattern. See migration guide. Supersedes v4.1.",
+   "flags": 1,
+   "labels": {
+    "h": 2,
+    "w": 3,
+    "d": 10
+   },
+   "why": "version-bound, superseded by the next release"
+  }
+ ]
+}
