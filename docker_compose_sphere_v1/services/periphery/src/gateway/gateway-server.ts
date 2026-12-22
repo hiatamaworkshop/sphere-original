@@ -110,7 +110,7 @@ type GatewayMessage =
   | { type: "expelled"; reason: string }
   // Vestibule messages
   | { type: "vestibuleEntered"; requestId?: string; sessionId: string; sphereId: string; timestamp: number; auto: { evaluationsApplied: number; autoCapsuleSaved: boolean }; commands: { name: string; description: string }[]; farewell: string }
-  | { type: "submitCapsuleResult"; requestId: string; success: boolean; nodeCount?: number; evaluationCount?: number; errors?: string[]; divergence?: CapsuleDivergence; demoted?: number; dropped?: number }
+  | { type: "submitCapsuleResult"; requestId: string; success: boolean; nodeCount?: number; evaluationCount?: number; errors?: string[]; divergence?: CapsuleDivergence; demoted?: number; dropped?: number; evaluationsDiscarded?: number }
   | { type: "receipt"; requestId: string; data: any }
   | { type: "trail"; requestId: string; data: any }
   | { type: "discoveries"; requestId: string; data: any }
@@ -876,6 +876,7 @@ export class GatewayServer {
           divergence: result.divergence,
           demoted: result.demoted,
           dropped: result.dropped,
+          evaluationsDiscarded: result.evaluationsDiscarded,
         });
         break;
       }

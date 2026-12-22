@@ -3,7 +3,7 @@
 // 期待 (A = focus + evaluate した node, B = sense しただけの node):
 //   seeds       total=2 withSource=2 unvisitedSource=1   (B を source に挙げた seed が降格される)
 //   evaluations claimed=3 recorded=1 matched=1 altered=1 unwitnessed=1
-//   demoted=1 dropped=0, consistency=0.4
+//   demoted=1 dropped=0, consistency=0.4, evaluationsDiscarded=3 evaluationCount=0 (capsule の評価は適用しない: C5)
 //
 // 注意: evaluate / submitCapsule は RefDB に書く。`docker_compose_sphere_v1/.env.test.example` を `.env.test` にコピーし、`docker compose --env-file .env.test up -d` で (REFDB_BACKEND=map で) 起動してから走らせること。
 export function makePlan(state) {
@@ -67,7 +67,7 @@ export function makePlan(state) {
         const d = m.divergence, e = d?.evaluations, s = d?.seeds;
         const ok = s?.total === 2 && s?.withSource === 2 && s?.unvisitedSource === 1
           && e?.claimed === 3 && e?.recorded === 1 && e?.matched === 1 && e?.altered === 1 && e?.unwitnessed === 1
-          && m.demoted === 1 && m.dropped === 0 && Math.abs(d.consistency - 0.4) < 1e-9;
+          && m.demoted === 1 && m.dropped === 0 && m.evaluationsDiscarded === 3 && m.evaluationCount === 0 && Math.abs(d.consistency - 0.4) < 1e-9;
         console.log(ok ? '     PASS' : '     !!! FAIL — 期待と違う');
       } },
 

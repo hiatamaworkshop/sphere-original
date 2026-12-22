@@ -1450,6 +1450,7 @@ export class SphereContextImpl implements SphereContext {
     divergence?: CapsuleDivergence;
     demoted?: number;
     dropped?: number;
+    evaluationsDiscarded?: number;
   }> {
     if (this._layer !== "vestibule") {
       throw new Error("submitCapsule only available in vestibule");
@@ -1494,9 +1495,16 @@ export class SphereContextImpl implements SphereContext {
       );
     }
 
+    // [Design] Evaluations reach the Sphere only through the vestibule auto-flush, which
+    //   goes through evaluate()'s constraints (1 per node, max per session, owned nodes).
+    //   A capsule's evaluations bypass those and would double-count the flushed ones,
+    //   so they are read for the divergence report above and then discarded.
+    const evaluationsDiscarded = Array.isArray(toIngest.evaluations) ? toIngest.evaluations.length : 0;
+    toIngest = { ...toIngest, evaluations: [] };
+
     try {
       const result = await this.pipeline.ingest(toIngest);
-      console.log(`[SphereContext] Pipeline result: ${result.nodeCount} nodes, ${result.evaluationCount} evaluations`);
+      console.log(`[SphereContext] Pipeline result: ${result.nodeCount} nodes, ${result.evaluationCount} evaluations (${evaluationsDiscarded} capsule evaluations discarded)`);
       return {
         success: result.success,
         nodeCount: result.nodeCount,
@@ -1505,6 +1513,7 @@ export class SphereContextImpl implements SphereContext {
         divergence,
         demoted,
         dropped,
+        evaluationsDiscarded,
       };
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err);
