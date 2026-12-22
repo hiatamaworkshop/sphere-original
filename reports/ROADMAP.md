@@ -4,7 +4,8 @@
 
 ## 予定
 
-(なし)
+- [ ] C5
+- [ ] C8
 
 ## 項目
 
@@ -21,30 +22,20 @@
 サーバーが自動で適用した評価 (vestibule 入場時の flush) と二重に効くこともある。C1 で `compareCapsules()` が食い違い (matched / altered / unwitnessed) を数えるようになったので、その結果を受け入れの判断に使える。
 決めること: 記録のない評価を捨てるか、capsule の `evaluations` 自体を受けないか (自動 flush があるので冗長)。`phi-agent` が `submitCapsule` の `evaluations` に頼っていないかも確かめる。
 
-### C7. CLAUDE.md のルールとコードの食い違いを決める
-状態: 提案
-
-2026-12-22 の prompt-audit で見つけた。禁止・停止のルールに関わるので、直し方は人が決める。`CLAUDE.md` は `docker_compose_sphere_v1/CLAUDE.md`。
-
-- 定数の置き場所 (`CLAUDE.md:21`, `:27`): 「すべての定数は sphere.config.json から」だが、エネルギーのコストは `periphery/src/types/config.ts:244`、評価の上限 10 は `gateway/sphere-context.ts:112` に直書き。`SKILL.md:255` も `types/config.ts` を正典としている。決めること: ルールを RenalCore に限るか、コードの定数を設定へ移すか。
-- 「即座に停止」の範囲 (`CLAUDE.md:24-25`): 「payload への直接アクセス」で停止とあるが、periphery の `bookkeeper.ts` や `packer.ts` は通常の処理で payload を扱う。決めること: RenalCore に限ると明記するか。
-- 永続化の禁止 (`CLAUDE.md:15`): 「琥珀化したものだけが永続化」だが、RefDB が Turso のとき投入は write-through で残る (`SKILL.md:404-413`)。決めること: 何についてのルールか (ProjDB だけか)。
-- 回帰確認の一覧 (`SKILL.md:257-263`): `npm run test:capsule-diff` が無い。RefDB に書くテストなので、載せるなら `REFDB_BACKEND=map` の条件も要る。テストのコメントにある `.env.test` は `docker_compose_sphere_v1/` に無い。決めること: 載せるか、`.env.test` をどう用意するか。
-
 ### C8. sphere.config.json の session 設定が読まれていない
 状態: 提案
 
 `sphere.config.json:340-345` の `periphery.session.ttlSeconds` は 300 (phi-agent の CPU 推論のため、とコメントにある)。しかし `periphery/src/index.ts:65-81` が設定ファイルから `config` へ取り込むのは `packer` だけで、`PeripheryServer` にはその `config` が渡る。そのため `types/config.ts:311` の既定 180 秒で動いているはず。コードを読んだだけで、実機では確かめていない。
 決めること: 300 秒を効かせるか、設定の側を消すか。効かせるなら `SKILL.md:185` の「180秒」も直す。`GET /rulebook` の `constraints.session.maxDurationSeconds` で実際の値を確認できる。
 
-### C9. 公開文書 agent-rulebook.md を現行の rulebook に合わせる
-状態: 提案
-
-`sphere-ui/public/docs/agent-rulebook.md` が古い。コスト (119-120 行と 446 行) は sense=2 / scanL1=2 だが、実際は sense=3 / scanL1=1 (`periphery/src/types/config.ts:244`)。`normalNodes` の上限も文書は 5 (387 行)、`periphery/src/rulebook/index.ts` は 10。flags の表 (265 行から) も値と名前が `rulebook/index.ts` と違う。
-決めること: 手で合わせるか、数値を `GET /rulebook` への参照に置き換えるか。全体の突き合わせはまだしていない。
-
 ## 閉じた項目
 
+- [x] C7 CLAUDE.md のルールとコードの食い違い (2026-12-22, ユーザーの依頼。推奨案で決めた。レビュアー無しで閉じた)
+  - 定数は「RenalCore の定数」に限り、periphery のエネルギーコストは `types/config.ts` が正典と書いた。「崩壊の兆候」は「RenalCore で見つけたら」に限った。永続化の禁止は ProjDB の話とし、RefDB の write-through は別と書いた
+  - 回帰確認の一覧に `npm run test:capsule-diff` を `REFDB_BACKEND=map` の条件付きで足した。`.env.test` は `.env.test.example` のコピーで用意するので、plan のコメントにその手順を書いた
+- [x] C9 公開文書 agent-rulebook.md を現行の rulebook に合わせる (2026-12-22, ユーザーの依頼。レビュアー無しで閉じた)
+  - 全体を `rulebook/index.ts` と突き合わせた。sense=3 / scanL1=1、normalNodes 10、flags の表と例を現行に直した。`return()` は Vestibule に入る動作で、capsule は `submitCapsule` で出すと書き直した
+  - 数値が変わりうる session の秒数とコスト表の重複は書かず、`GET /rulebook` を正とした。冒頭に rulebook 2.3.0 の補助文書と明記
 - [x] C6 指示ファイルの古い記述の修正 (2026-12-22, ユーザーの依頼。レビュアー無しで閉じた)
   - `SKILL.md` の 7 箇所 (explore は GET、dive-run の書き込み注意、経緯の 2 文、submitCapsule の範囲、dormancy は設定値参照、ollama-models の置き場) と `claude.md` の引用符の節を直した。各行の根拠 (`server.ts:653`、`sphere.config.json:188`、`docker-compose.yml` の ollama volumes、`sphere-dive-run.mjs`) を読み直して一致を確認。`docker_compose_sphere_v1/CLAUDE.md` は変えていない
 - [x] C1 Capsule 差分評価 (2026-11-12, ユーザーの依頼。レビュアー無しで閉じた)

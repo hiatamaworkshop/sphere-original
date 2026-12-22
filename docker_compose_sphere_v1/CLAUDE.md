@@ -12,16 +12,16 @@
 
 ### Technical Taboos
 - **NO Semantic Reasoning in Core**: RenalCore に LLM を介入させるな
-- **NO Permanent Storage (Except Amber)**: 琥珀化したものだけが永続化の権利を得る
+- **NO Permanent Storage (Except Amber)**: ProjDB (投影) は揮発。そこでは琥珀化したものだけが永続化の権利を得る (RefDB への投入は別。Turso では write-through で残る)
 - **純粋関数 + POD**: Rust 移植性を 100% 維持
 
 ### Development Protocol
 - **Minimalist Code**: 冗長なバリデーションより、データの純粋さを優先
 - **Telemetry First**: 全代謝プロセスはスフィア用語でログ出力
-- すべての定数は sphere.config.json から取得
+- RenalCore の定数はすべて sphere.config.json から取得 (periphery のエネルギーコストは `types/config.ts` が正典)
 - RenalCore は payload を読まない（metrics のみ）
 
-## 崩壊の兆候 (即座に停止)
+## 崩壊の兆候 (RenalCore で見つけたら即座に停止)
 - payload への直接アクセス
 - 意味的ランキング
 - ハードコードされた閾値

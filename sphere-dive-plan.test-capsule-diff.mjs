@@ -5,7 +5,7 @@
 //   evaluations claimed=3 recorded=1 matched=1 altered=1 unwitnessed=1
 //   demoted=1 dropped=0, consistency=0.4
 //
-// 注意: evaluate / submitCapsule は RefDB に書く。`.env.test` (REFDB_BACKEND=map) で起動してから走らせること。
+// 注意: evaluate / submitCapsule は RefDB に書く。`docker_compose_sphere_v1/.env.test.example` を `.env.test` にコピーし、`docker compose --env-file .env.test up -d` で (REFDB_BACKEND=map で) 起動してから走らせること。
 export function makePlan(state) {
   let A = null, B = null, start = null;
   const seed = (summary, sourceNodeId) => ({

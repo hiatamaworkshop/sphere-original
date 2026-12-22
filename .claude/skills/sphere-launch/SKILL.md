@@ -261,6 +261,7 @@ Tutorial は無料、Sanctuary は半額、Core は全額。
 node sphere-dive-manual.mjs ./sphere-dive-plan.test-refund.mjs     # 返金
 node sphere-dive-manual.mjs ./sphere-dive-plan.test-emitbus.mjs    # emitBus 課金
 node sphere-dive-manual.mjs ./sphere-dive-plan.test-walkmode.mjs   # WalkMode 勾配
+npm run test:capsule-diff                                          # capsule 差分評価 (要 REFDB_BACKEND=map)
 ```
 
 ### 綻びではなかったもの
