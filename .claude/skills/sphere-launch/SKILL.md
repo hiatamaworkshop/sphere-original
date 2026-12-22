@@ -107,7 +107,7 @@ mock_data の 158 件は既存ノードと重複するため、新規ノード�
 | `/nodes/metrics` | 全ノードの実測値一覧 |
 | `/nodes/:id` | 個別ノード |
 | `/sphere/contribute` | 外部投入 (POST) |
-| `/sphere/explore` | 探索 (POST) |
+| `/sphere/explore?q=…` | 探索 (GET、`q` 必須。`limit` / `radius` は任意) |
 | `/sphere/snapshot` | スナップショット |
 | `/dive/request` | dive チケット発行 (POST) |
 | `/dive/stats` | チケット/セッション数 |
@@ -131,6 +131,7 @@ node sphere-dive-run.mjs
 tutorial → sanctuary → core と潜り、sense / focus / evaluate / move / return を一通り実行して
 `=== DIVE COMPLETE ===` で終わる。energy 会計 (初期 100、evaluate と move で減る)、
 TRAIL の記録、receipt、farewell まで確認できる。
+Core で active ノードに当たると `evaluate` を1件送る。RefDB が Turso のときは本番に書き込まれるので、実行前に意図を確認すること(「RefDB はクラウド」を参照)。
 対話的に操作したい場合は `sphere-dive-cli.mjs`。
 自分でクライアントを書いて潜る場合は **「dive を自分で操作する場合」の節を先に読むこと**。
 プロトコルの待ち合わせとエネルギー会計で確実に躓く。
@@ -200,7 +201,7 @@ const WebSocket = require('C:/…/services/periphery/node_modules/ws');
 タイムアウトを疑って無駄な時間を使う。ファイルにリダイレクトしてから読む。
 
 **`return` の応答は `layerChanged` ではなく `vestibuleEntered`。**
-層移動と同じイベントで待つと永久に返らない。実際にこれで1セッション溶かした。
+層移動と同じイベントで待つと永久に返らない。
 
 **`entry` の直後に `positioned` は来ない。**
 まず `processing`(384次元ベクトル化は非同期)が来て、待っている間に
@@ -243,14 +244,14 @@ Tutorial は無料、Sanctuary は半額、Core は全額。
 
 探索アクションは一切使えない。使えるのは5つだけ。
 
-`submitCapsule`(**新規ノード投稿の唯一の経路**) / `viewReceipt` / `viewTrail` /
+`submitCapsule`(**dive 中に新規ノードを投稿する唯一の経路**。dive の外からは `POST /sphere/contribute`) / `viewReceipt` / `viewTrail` /
 `viewDiscoveries` / `acknowledge`(farewell を受けて切断)
 
 ---
 
 ## 綻び
 
-修正済みの不具合 (課金後失敗の返金、emitBus 課金、コスト表の統一、WalkMode の勾配) の経緯と設計判断は
+課金後失敗の返金、emitBus 課金、コスト表の統一、WalkMode の勾配の設計判断は
 `reports/DESIGN_ENERGY_REFUND_20260821.md` と `reports/DESIGN_WALKMODE_GRADIENT_20260821.md` にある。
 コスト表の正典は `types/config.ts` の `DEFAULT_ENERGY_CONFIG`。
 
@@ -267,7 +268,7 @@ node sphere-dive-manual.mjs ./sphere-dive-plan.test-walkmode.mjs   # WalkMode �
 - **`viewTrail` の 384次元ベクトル。** 意図的な設計だった。`lastPosition` は
   セッションをまたいだ再開用 (2026-02-25 に追加)、`events[].positionSnapshot` は
   軌跡解析の waypoint。どちらも phi-agent が `appendTrail` で永続化し digestor が使う。
-- **`dormancy: true`。** 「6回連続でエージェント不在を観測」で立つフラグ
+- **`dormancy: true`。** エージェント不在を `sphere.config.json` の `sanctification.dormancyObservations` 回(現在3)連続で観測すると立つフラグ
   (`sanctification-neuron.ts`)。エージェントが接続すれば解除される。dive 後は `false` になった。
 
 ### 未修正
@@ -330,7 +331,7 @@ docker compose --profile agent up -d --build
 
 | サービス | port | 素性 | 実測挙動 |
 |---|---|---|---|
-| `ollama` | 11434 | `ollama/ollama:latest` | モデルは `sphere-ollama-models` ボリュームに既存。`phi3:mini` 2.2GB / `gemma2:2b` 1.6GB / `qwen2.5:0.5b` 397MB の3つ。**pull 不要** |
+| `ollama` | 11434 | `ollama/ollama:latest` | モデルはリポジトリ直下の `ollama-models/` に既存(compose がマウントする)。`phi3:mini` 2.2GB / `gemma2:2b` 1.6GB / `qwen2.5:0.5b` 397MB の3つ。**pull 不要** |
 | `phi-agent` | — | `../phi-agent` をビルド | **自律ループで動き続ける**。下記参照 |
 | `digestor` | 5000 | `../digestor` をビルド | io-gateway。`/stats` `/narratives` `/trails` `/species` `/generations` |
 | `pool-service` | 4000 | `../pool-service` をビルド | 投稿の品質ゲート。`POST /ingest` → LLM 判定 → `/sphere/contribute` へ中継 |

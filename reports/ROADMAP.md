@@ -4,7 +4,7 @@
 
 ## 予定
 
-- [ ] C6
+(なし)
 
 ## 項目
 
@@ -20,27 +20,6 @@
 `periphery/src/gateway/sphere-context.ts` の `submitCapsule()` に届く `evaluations` は Gatekeeper が検証しておらず、`evaluate()` の制約 (1 node 1 回、1 セッション 10 件、所持している node だけ) を迂回して ProjDB に届く。
 サーバーが自動で適用した評価 (vestibule 入場時の flush) と二重に効くこともある。C1 で `compareCapsules()` が食い違い (matched / altered / unwitnessed) を数えるようになったので、その結果を受け入れの判断に使える。
 決めること: 記録のない評価を捨てるか、capsule の `evaluations` 自体を受けないか (自動 flush があるので冗長)。`phi-agent` が `submitCapsule` の `evaluations` に頼っていないかも確かめる。
-
-### C6. Claude Code 向け指示ファイルの古い記述を直す
-
-2026-12-22 の prompt-audit で見つけた 7 件。文書だけの変更で、コードは触らない。`SKILL.md` は `.claude/skills/sphere-launch/SKILL.md`、行番号は `0033bd0` 時点。
-`CLAUDE.md` (docker_compose_sphere_v1) のルールと回帰確認の一覧は C7 で決めるので、ここでは変えない。
-
-| 場所 | 今の記述 | 直し方 | 根拠 |
-|---|---|---|---|
-| `SKILL.md:110` | `/sphere/explore` は POST | パスを `/sphere/explore?q=…`、内容を「探索 (GET、`q` 必須。`limit` / `radius` は任意)」にする | `periphery/src/server.ts:653` |
-| `SKILL.md:133` の後 | `sphere-dive-run.mjs` を総合確認として案内し、書き込みに触れない | 「Core で active ノードに当たると `evaluate` を1件送る。RefDB が Turso のときは本番に書き込まれるので、実行前に意図を確認すること(「RefDB はクラウド」を参照)。」を足す | `sphere-dive-run.mjs:185-189`、`SKILL.md:404-414` |
-| `SKILL.md:203` | 「実際にこれで1セッション溶かした。」 | この文だけ消す (「永久に返らない」は残す) | 過去の経緯で指示ではない |
-| `SKILL.md:246` | `submitCapsule` は「新規ノード投稿の唯一の経路」 | 「dive 中に新規ノードを投稿する唯一の経路。dive の外からは `POST /sphere/contribute`」にする | `SKILL.md:109`、`server.ts:253` |
-| `SKILL.md:253` | 「修正済みの不具合 (…) の経緯と設計判断は」 | 「課金後失敗の返金、emitBus 課金、コスト表の統一、WalkMode の勾配の設計判断は」にする (設計書への参照は残す) | 過去の経緯で指示ではない |
-| `SKILL.md:270` | dormancy は「6回連続」 | 「エージェント不在を `sphere.config.json` の `sanctification.dormancyObservations` 回(現在3)連続で観測すると立つフラグ」にする | `sphere.config.json:188`。6 は `sanctification-neuron.ts:571` の既定値で、設定が上書きする |
-| `SKILL.md:333` | モデルは `sphere-ollama-models` ボリュームにある | 「モデルはリポジトリ直下の `ollama-models/` に既存(compose がマウントする)」にする (モデル名・容量・pull 不要は残す) | `docker-compose.yml` の ollama `volumes: ../ollama-models:/root/.ollama` |
-| `claude.md:7-20` | 引用符の節。空白の無いパスを「引用符なしは失敗する」例にしている | 節ごと次の 1 行に替え、`## Map` の前に空行を置く: `Quote Windows paths in shell commands: Git Bash drops unquoted backslashes, and both shells split on spaces.` | Git Bash で失敗する原因は `\`。PowerShell では動く |
-
-#### 完了条件
-- [ ] 表の 8 行 (監査の 7 件。`SKILL.md:203` と `:253` で 1 件) がすべて反映されている
-- [ ] 各行の「根拠」の箇所を読み直し、直した記述が今のコード・設定と一致している
-- [ ] 変更したファイルが `SKILL.md` と `claude.md` (と進みを書くこの台帳) だけで、`docker_compose_sphere_v1/CLAUDE.md` は変わっていない
 
 ### C7. CLAUDE.md のルールとコードの食い違いを決める
 状態: 提案
@@ -66,6 +45,8 @@
 
 ## 閉じた項目
 
+- [x] C6 指示ファイルの古い記述の修正 (2026-12-22, ユーザーの依頼。レビュアー無しで閉じた)
+  - `SKILL.md` の 7 箇所 (explore は GET、dive-run の書き込み注意、経緯の 2 文、submitCapsule の範囲、dormancy は設定値参照、ollama-models の置き場) と `claude.md` の引用符の節を直した。各行の根拠 (`server.ts:653`、`sphere.config.json:188`、`docker-compose.yml` の ollama volumes、`sphere-dive-run.mjs`) を読み直して一致を確認。`docker_compose_sphere_v1/CLAUDE.md` は変えていない
 - [x] C1 Capsule 差分評価 (2026-11-12, ユーザーの依頼。レビュアー無しで閉じた)
   - 範囲はユーザーが決めた: セッション内だけ。エージェントの識別も永続化も無く、「信頼度」は持たず、セッション限りの `consistency` 0-1 を返す
   - `types/capsule-diff.ts` の `compareCapsules()` (サーバーの記録と提出 capsule を比べる) と `demoteUnvisitedSeeds()` (focus していない node を `sourceNodeId` に挙げた seed を ghost へ降格) を足し、`SphereContext.submitCapsule()` から呼ぶ。`submitCapsuleResult` に `divergence` / `demoted` / `dropped` を載せ、rulebook の `contribution.audit` に書いた
